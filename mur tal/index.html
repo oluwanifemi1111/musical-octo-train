@@ -7,47 +7,227 @@
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #eafaf1; /* light green background */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eafaf1;
+      line-height: 1.6;
     }
+
+    /* Header */
     header {
-      background-color: #2e8b57; /* darker green for header */
-      padding: 15px 0;
+      background-color: #2e8b57; 
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
+
+    .logo {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
     nav ul {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
-      justify-content: center;
     }
+
     nav ul li {
-      margin: 0 20px;
+      margin: 0 15px;
     }
+
     nav ul li a {
       text-decoration: none;
       color: white;
       font-weight: bold;
-      font-size: 16px;
       transition: color 0.3s;
     }
+
     nav ul li a:hover {
-      color: #aef1c4; /* lighter green on hover */
+      color: #aef1c4;
     }
-    h1 {
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      background: white;
+      height: 3px;
+      margin: 4px;
+      width: 25px;
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(234, 250, 241, 0.8), rgba(234, 250, 241, 0.8)), 
+                  url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b') no-repeat center center/cover;
       color: #2e8b57;
-      margin-top: 50px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .services h2 {
+      color: #2e8b57;
+      margin-bottom: 40px;
+    }
+
+    .service-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .service {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .service img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .service h3 {
+      color: #2e8b57;
+      margin-bottom: 10px;
+    }
+
+    /* About Us */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 60px 20px;
+      gap: 40px;
+    }
+
+    .about img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .about-text h2 {
+      color: #2e8b57;
+      margin-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #2e8b57;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      }
+      nav ul.active {
+        display: flex;
+      }
+      nav ul li {
+        margin: 10px 0;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .hero {
+        padding: 60px 20px;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+      .service {
+        width: 100%;
+        max-width: 350px;
+      }
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about img {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 16px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      .hero p {
+        font-size: 14px;
+      }
+      .services {
+        padding: 40px 15px;
+      }
+      .service {
+        padding: 15px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Navigation -->
   <header>
+    <div class="logo">TAL MUR Homecare</div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
     <nav>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Services</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
         <li><a href="#">About Us</a></li>
         <li><a href="#">Client Referral</a></li>
         <li><a href="#">Employment</a></li>
@@ -57,7 +237,47 @@
     </nav>
   </header>
 
-  <h1>Welcome to TAL MUR Homecare</h1>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome to TAL MUR Homecare</h1>
+    <p>Providing compassionate, professional, and reliable care for your loved ones. Where comfort and dignity come first.</p>
+  </section>
 
+  <!-- Services -->
+  <section class="services">
+    <h2>Our Services</h2>
+    <div class="service-boxes">
+      <div class="service">
+        <img src="https://unsplash.com/photos/a-young-health-visitor-measuring-a-blood-pressure-of-a-senior-woman-at-home-heitI_h-kX4" alt="Caregiver with elderly">
+        <h3>Companion Care</h3>
+        <p>Friendly support and companionship to keep seniors socially active and happy.</p>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1524635962361-d7f8ae9c79b1" alt="Healthcare support">
+        <h3>Personal Care</h3>
+        <p>Assistance with daily activities such as bathing, grooming, and mobility.</p>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309" alt="Elderly smiling with caregiver">
+        <h3>Health Monitoring</h3>
+        <p>Professional support to ensure health, medication reminders, and wellness tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="about">
+    <img src="https://images.unsplash.com/photo-1598511724051-8a8377c77f59" alt="Techy homecare">
+    <div class="about-text">
+      <h2>About TAL MUR Homecare</h2>
+      <p>At TAL MUR Homecare, we believe in a future where elderly care blends compassion with innovation. Our dedicated caregivers provide professional support while using modern tools to ensure safety, comfort, and dignity for every client. Your loved ones deserve nothing less than excellence.</p>
+    </div>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav ul").classList.toggle("active");
+    }
+  </script>
 </body>
 </html>
