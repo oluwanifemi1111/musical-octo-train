@@ -61,43 +61,71 @@
       max-width: 1000px;
       margin: 50px auto;
       padding: 20px;
-      text-align: center;
     }
 
     .services h3 {
       font-size: 2rem;
       margin-bottom: 20px;
       color: #2d7a55;
+      text-align: center;
     }
 
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+    .services p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      text-align: left;
     }
 
-    .card {
+    .intro {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .values {
       background: white;
+      padding: 30px;
       border-radius: 12px;
-      padding: 20px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: 0.3s;
+      margin-bottom: 30px;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-    }
-
-    .card img {
-      width: 100%;
+    .included-section {
+      background: white;
+      padding: 30px;
       border-radius: 12px;
-      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
     }
 
-    .card h4 {
+    .included-section h4 {
       color: #3ca374;
-      margin-bottom: 10px;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-list li {
+      padding: 10px 15px;
+      background: #eafaf1;
+      border-radius: 8px;
+      border-left: 4px solid #3ca374;
+    }
+
+    .closing {
+      background: #3ca374;
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.1rem;
     }
 
     footer {
@@ -142,13 +170,12 @@
         font-size: 1.5rem;
       }
 
-      .service-grid {
+      .service-list {
         grid-template-columns: 1fr;
-        gap: 15px;
       }
 
-      .card {
-        padding: 15px;
+      .values, .included-section, .closing {
+        padding: 20px;
       }
     }
 
@@ -178,12 +205,18 @@
         font-size: 14px;
       }
 
-      .card h4 {
-        font-size: 1.1rem;
+      .included-section h4 {
+        font-size: 1.2rem;
       }
 
-      .card p {
+      .service-list li {
         font-size: 14px;
+        padding: 8px 12px;
+      }
+
+      .closing {
+        font-size: 1rem;
+        padding: 20px;
       }
     }
   </style>
@@ -209,33 +242,47 @@
   </div>
 
   <section class="services">
-    <h3>What We Offer</h3>
-    <p>We provide personalized care and supportive services to help individuals live safely and comfortably in their own homes.</p>
+    <h3>Our Services</h3>
+    
+    <div class="intro">
+      <p>Welcome to Reliable Home Care, where compassionate home care meets exceptional service. We are committed to providing personalized care that brings comfort, companionship, and peace of mind to you or your loved ones right in the warmth of home.</p>
+    </div>
 
-    <div class="service-grid">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e" alt="Personal Care">
-        <h4>Personal Care</h4>
-        <p>Compassionate assistance with daily activities such as bathing, dressing, and grooming.</p>
-      </div>
+    <div class="values">
+      <p>We take pride in providing care for our clients. Our values form the heart of our approach. Compassion fuels our every action, ensuring that every interaction is infused with empathy and understanding. We uphold the highest standards of quality, constantly striving for excellence in all our services.</p>
+      <p>Our team of caregivers ensures that every individual receives the highest standard of care. From creating personalized care plans to fostering a warm and nurturing environment, we go above and beyond to enhance the quality of life for our clients.</p>
+    </div>
 
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309" alt="Companionship">
-        <h4>Companionship</h4>
-        <p>Friendly caregivers providing emotional support, conversation, and social engagement.</p>
-      </div>
+    <div class="included-section">
+      <h4>What's Included</h4>
+      <ul class="service-list">
+        <li>Daily living assistance</li>
+        <li>Personal care</li>
+        <li>Light housekeeping</li>
+        <li>Meal preparation</li>
+        <li>Washing dishes</li>
+        <li>Dusting and vacuuming</li>
+        <li>Laundry</li>
+        <li>Bed making</li>
+        <li>Grooming and dressing</li>
+        <li>Oral and personal hygiene</li>
+        <li>Assistance with bathing and toileting</li>
+        <li>Medication reminder</li>
+        <li>Transferring</li>
+        <li>Companionship</li>
+        <li>Taking and recording temperature and daily weights</li>
+        <li>Administering emergency first aid</li>
+        <li>Helping to plan daily schedule</li>
+        <li>Scheduling appointments as needed</li>
+        <li>Assist with crafts</li>
+        <li>Reviewing daily activities</li>
+        <li>Birthday reminders</li>
+        <li>Member resources</li>
+      </ul>
+    </div>
 
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1524635962361-d7f8ae9c79b1" alt="Household Support">
-        <h4>Household Support</h4>
-        <p>Light housekeeping, meal preparation, and assistance with daily household tasks.</p>
-      </div>
-
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1583912267635-f88cbb0c52f4" alt="Wellness Care">
-        <h4>Wellness Care</h4>
-        <p>Medication reminders, mobility assistance, and healthy lifestyle support.</p>
-      </div>
+    <div class="closing">
+      <p>We provide personal care and a range of support services for people living in their own home.</p>
     </div>
   </section>
 
