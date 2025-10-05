@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAL MUR Homecare — About Us</title>
+  <style>
+    :root {
+      --bg: #eafaf1;
+      --green: #2e8b57;
+      --accent: #3ca374;
+      --muted: #6b6b6b;
+      --card: #ffffff;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: #222;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Header / Nav */
+    header {
+      background: var(--green);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 6px;
+      transition: color .18s, transform .18s;
+    }
+    nav a:hover {
+      color: #d6ffd6;
+      transform: translateY(-1px);
+    }
+    /* mobile menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 26px;
+      height: 3px;
+      background: #fff;
+      border-radius: 3px;
+      display: block;
+    }
+    /* Banner */
+    .banner {
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(46,139,87,0.35), rgba(46,139,87,0.45)),
+      url('https://images.unsplash.com/photo-1598511724051-8a8377c77f59?auto=format&fit=crop&w=1600&q=70') no-repeat center/cover;
+      box-shadow: inset 0 -40px 60px rgba(0,0,0,0.12);
+      padding: 20px;
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: 2rem;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .banner p {
+      margin-top: 10px;
+      font-size: 1rem;
+      opacity: 0.95;
+      max-width: 900px;
+    }
+    /* Main content */
+    .container {
+      max-width: 1100px;
+      margin: -40px auto 60px;
+      padding: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(18,40,24,0.06);
+      padding: 26px;
+      overflow: hidden;
+    }
+    .intro {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .intro .left {
+      flex: 1;
+      min-width: 280px;
+    }
+    .intro .right {
+      flex: 1.2;
+      min-width: 280px;
+    }
+    h2 {
+      color: var(--green);
+      margin-top: 4px;
+    }
+    p.lead {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+    ul.features {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    ul.features li {
+      background: #fbfffb;
+      border: 1px solid rgba(46, 139, 87, 0.06);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.97rem;
+      color: #2e2e2e;
+    }
+    .training {
+      margin-top: 20px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .training .block {
+      background: linear-gradient(135deg, #ffffff, #f7fff7);
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+    .cta {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 8px 14px;
+      font-weight: 600;
+    }
+    /* Team preview */
+    .team {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .member {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+    .member img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .member h4 {
+      margin: 10px 0 6px;
+      color: var(--green);
+    }
+    .member small {
+      color: var(--muted);
+      display: block;
+    }
+    footer {
+      background: var(--green);
+      color: #fff;
+      padding: 18px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    /* responsive */
+    @media (max-width: 900px) {
+      .banner {
+        height: 260px;
+      }
+      .container {
+        margin-top: -26px;
+        padding: 14px;
+      }
+    }
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .mobile-nav {
+        display: none;
+        position: absolute;
+        top: 58px;
+        right: 12px;
+        background: var(--green);
+        padding: 12px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        z-index: 60;
+      }
+      .mobile-nav a {
+        display: block;
+        padding: 10px 6px;
+        color: #fff;
+        font-weight: 700;
+      }
+      .intro {
+        flex-direction: column;
+      }
+      .banner h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TAL MUR Homecare</div>
+    <!-- Desktop Nav -->
+    <nav style="background-color: #8fd19e; padding: 15px; text-align: center;">
+      <a href="index.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Home</a>
+      <a href="services.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Services</a>
+      <a href="about.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">About Us</a>
+      <a href="client-referral.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Client Referral</a>
+      <a href="employment.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Employment</a>
+      <a href="why-choose-us.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Why Choose Us</a>
+      <a href="contact.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Contact Us</a>
+    </nav>
+    <!-- Mobile Toggle -->
+    <div class="menu-toggle" onclick="toggleMobile()" aria-label="Open menu" role="button" tabindex="0">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <!-- Mobile Nav (hidden by default) -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="referral.html">Client Referral</a>
+      <a href="employment.html">Employment</a>
+      <a href="why-choose.html">Why Choose Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </header>
+  <!-- Banner -->
+  <section class="banner" role="banner">
+    <div>
+      <h1>About TAL MUR Homecare</h1>
+      <p>Compassionate, reliable, and professional care that helps your loved ones live safely and confidently at home.</p>
+    </div>
+  </section>
+  <!-- Main container -->
+  <main class="container">
+    <div class="card">
+      <div class="intro">
+        <div class="left">
+          <h2>Our Story & Mission</h2>
+          <p class="lead">
+            TAL MUR Homecare was founded by a passionate healthcare professional who knows firsthand the importance of dependable, high-quality in-home care.
+            Our mission is to enhance the health, independence, and daily quality of life for every person we serve — all within the comfort of their own home.
+          </p>
+          <div class="cta">
+            <a class="btn" href="contact.html">Request Care</a>
+            <a class="btn secondary" href="services.html">View Services</a>
+          </div>
+        </div>
+        <div class="right">
+          <h2>What We Believe</h2>
+          <p class="lead">
+            We put <strong>compassion, dignity, and respect</strong> at the center of care. Our focus is creating personalized plans that honor each client's goals, preferences, and routines while promoting safety and independence.
+          </p>
+          <ul class="features" aria-label="Core benefits">
+            <li>Person-centered care plans</li>
+            <li>Highly-trained, background-checked caregivers</li>
+            <li>Support for all ages: children → adults → seniors</li>
+            <li>Dementia & Alzheimer’s specialized care</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Training & Capabilities -->
+      <div class="training" style="margin-top:22px;">
+        <div class="block">
+          <h3 style="margin:0 0 8px; color:var(--green)">Caregiver Training</h3>
+          <p style="margin:0 0 10px; color:var(--muted)">
+            Our team receives ongoing professional training to deliver safe, respectful care — both in clients’ homes and in community settings.
+          </p>
+          <ul style="margin:8px 0 0; padding-left:18px; color:#333">
+            <li>Dementia & Alzheimer’s care techniques</li>
+            <li>Communication & family-centred approaches</li>
+            <li>Personal care, hygiene, and mobility support</li>
+            <li>First aid, safety, and body mechanics</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3 style="margin:0 0 8px; color:var(--green)">Who We Care For</h3>
+          <p style="margin:0 0 10px; color:var(--muted)">
+            TAL MUR Homecare provides tailored support for people of all ages:
+          </p>
+          <ul style="margin:8px 0 0; padding-left:18px; color:#333">
+            <li>Children needing special assistance</li>
+            <li>Adults recovering from illness or injury</li>
+            <li>Seniors requiring personal care or memory support</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Promise -->
+      <div style="margin-top:22px;">
+        <h3 style="color:var(--green); margin-bottom:8px;">Our Promise</h3>
+        <p style="color:var(--muted); line-height:1.6;">
+          Reliability isn’t just part of our name — it’s our commitment. We strive to deliver consistent, trustworthy service so families can feel secure knowing their loved ones are in capable, caring hands.
+        </p>
+      </div>
+      <!-- Team preview -->
+      <section style="margin-top:20px;">
+        <h3 style="color:var(--green); margin-bottom:12px;">Meet a Few of Our Care Team</h3>
+        <div class="team" aria-label="Team members">
+          <div class="member">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="Caregiver 1">
+            <h4>Nurse A. Johnson</h4>
+            <small>Senior Care Specialist</small>
+          </div>
+          <div class="member">
+            <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=800&q=60" alt="Caregiver 2">
+            <h4>Mary O.</h4>
+            <small>Dementia Care Lead</small>
+          </div>
+          <div class="member">
+            <img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe?auto=format&fit=crop&w=800&q=60" alt="Caregiver 3">
+            <h4>Samuel K.</h4>
+            <small>Community Caregiver</small>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    &copy; <span id="year"></span> TAL MUR Homecare • Compassion • Care • Comfort
+  </footer>
+  <script>
+    // mobile nav toggle
+    function toggleMobile() {
+      const nav = document.getElementById('mobileNav');
+      if (!nav) return;
+      const visible = nav.style.display === 'block';
+      nav.style.display = visible ? 'none' : 'block';
+      nav.setAttribute('aria-hidden', visible ? 'true' : 'false');
+    }
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

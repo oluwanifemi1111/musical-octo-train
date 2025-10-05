@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Referral - TAL MUR Homecare</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8fff8;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #8fd19e;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      color: white;
+      font-size: 2rem;
+    }
+
+    .hero {
+      background: url("https://images.pexels.com/photos/7551660/pexels-photo-7551660.jpeg?auto=compress&cs=tinysrgb&w=1600")
+        center/cover no-repeat;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #388e3c;
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    form {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    button {
+      background-color: #43a047;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2e7d32;
+    }
+
+    footer {
+      background-color: #8fd19e;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      .hero {
+        font-size: 1.4rem;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TAL MUR Homecare</h1>
+  </header>
+
+  <nav style="background-color: #8fd19e; padding: 15px; text-align: center;">
+    <a href="index.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Home</a>
+    <a href="services.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Services</a>
+    <a href="about.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">About Us</a>
+    <a href="client-referral.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Client Referral</a>
+    <a href="employment.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Employment</a>
+    <a href="why-choose-us.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Why Choose Us</a>
+    <a href="contact.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Contact Us</a>
+  </nav>
+
+  <div class="hero">Client Referral</div>
+
+  <div class="content">
+    <h2>Looking for trusted and compassionate care?</h2>
+    <p>
+      Do you have elderly parents who need 24/7 support at home? Are you seeking short-term respite care or companionship for just a few hours a day? Or perhaps your loved one needs reliable care in an assisted living or independent facility? Whatever your needs may be — <strong>TAL MUR Homecare</strong> is here for you.
+    </p>
+    <p>
+      We take pride in providing personalized, high-quality care tailored to each client’s unique situation. Our team is dedicated to enhancing comfort, promoting independence, and improving quality of life — all within the warmth of home.
+    </p>
+    <p>
+      Simply fill out the referral form below, and a member of our care team will contact you shortly to discuss your needs and next steps.
+    </p>
+
+    <form action="https://formsubmit.co/davidnifemi755@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Client Referral from TAL MUR Homecare" />
+      <input type="text" name="name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="text" name="phone" placeholder="Phone Number" required />
+      <textarea name="message" rows="5" placeholder="Please describe your care needs..." required></textarea>
+      <button type="submit">Submit Referral</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 TAL MUR Homecare. All rights reserved.</p>
+  </footer>
+</body>
+</html>
