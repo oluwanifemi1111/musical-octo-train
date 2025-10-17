@@ -108,20 +108,52 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1>TAL MUR Homecare</h1>
+  <header style="background: #2e8b57; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+    <div style="color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.4px;">TAL MUR Homecare</div>
+    <nav id="desktopNav" style="display: flex; align-items: center; gap: 18px;">
+      <a href="index.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Home</a>
+      <a href="services.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Services</a>
+      <a href="about.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">About Us</a>
+      <a href="client-referral.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Client Referral</a>
+      <a href="employment.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Employment</a>
+      <a href="why-choose-us.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Why Choose Us</a>
+      <a href="contact.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Contact Us</a>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMobile()" style="display: none; flex-direction: column; gap: 4px; cursor: pointer;">
+      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
+      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
+      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
+    </div>
+    <div id="mobileNav" style="display: none; position: absolute; top: 58px; right: 12px; background: #2e8b57; padding: 12px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); z-index: 60;">
+      <a href="index.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Home</a>
+      <a href="services.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Services</a>
+      <a href="about.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">About Us</a>
+      <a href="client-referral.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Client Referral</a>
+      <a href="employment.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Employment</a>
+      <a href="why-choose-us.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Why Choose Us</a>
+      <a href="contact.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Contact Us</a>
+    </div>
   </header>
-  
-  <nav style="background-color: #8fd19e; padding: 15px; text-align: center; position: relative;">
-    <a href="index.html" style="position: absolute; left: 15px; color: white; text-decoration: none; font-weight: bold; background: #66b386; padding: 8px 15px; border-radius: 5px;">← Back</a>
-    <a href="index.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Home</a>
-    <a href="services.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Services</a>
-    <a href="about.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">About Us</a>
-    <a href="client-referral.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Client Referral</a>
-    <a href="employment.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Employment</a>
-    <a href="why-choose-us.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Why Choose Us</a>
-    <a href="contact.html" style="color: white; text-decoration: none; margin: 0 15px; font-weight: bold;">Contact Us</a>
-  </nav>
+  <script>
+    function toggleMobile() {
+      const nav = document.getElementById('mobileNav');
+      nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+    }
+    if (window.innerWidth <= 720) {
+      document.getElementById('desktopNav').style.display = 'none';
+      document.querySelector('.menu-toggle').style.display = 'flex';
+    }
+    window.addEventListener('resize', function() {
+      if (window.innerWidth <= 720) {
+        document.getElementById('desktopNav').style.display = 'none';
+        document.querySelector('.menu-toggle').style.display = 'flex';
+      } else {
+        document.getElementById('desktopNav').style.display = 'flex';
+        document.querySelector('.menu-toggle').style.display = 'none';
+        document.getElementById('mobileNav').style.display = 'none';
+      }
+    });
+  </script>
   
   <div class="hero">Caregiver Job Opportunities</div>
   <div class="content">
