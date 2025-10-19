@@ -14,33 +14,73 @@
 
     header {
       background: #B2C8B2;
-      padding: 20px;
-      text-align: center;
-      color: white;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
+    .logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
     }
 
     nav {
       display: flex;
-      justify-content: center;
-      background: #CDE3D0;
-      padding: 10px;
+      align-items: center;
+      gap: 18px;
     }
 
     nav a {
-      color: white;
+      color: #fff;
       text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
-      transition: 0.3s;
+      font-weight: 600;
+      padding: 8px 6px;
+      transition: color .18s, transform .18s;
     }
 
     nav a:hover {
       color: #d6ffd6;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 26px;
+      height: 3px;
+      background: #fff;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 58px;
+      right: 12px;
+      background: #B2C8B2;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      z-index: 60;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 10px 6px;
+      color: #fff;
+      font-weight: 700;
     }
 
     .banner {
@@ -137,19 +177,13 @@
     }
 
     /* Mobile Responsive Styles */
-    @media (max-width: 768px) {
-      header h1 {
-        font-size: 1.5rem;
-      }
-
+    @media (max-width: 720px) {
       nav {
-        flex-wrap: wrap;
-        padding: 5px;
+        display: none;
       }
 
-      nav a {
-        margin: 5px 10px;
-        font-size: 14px;
+      .menu-toggle {
+        display: flex;
       }
 
       .banner {
@@ -223,52 +257,42 @@
 </head>
 <body>
 
-  <header style="background: #B2C8B2; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
-    <div style="color: #fff; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.4px;">TAL MUR Homecare</div>
-    <nav id="desktopNav" style="display: flex; align-items: center; gap: 18px;">
-      <a href="index.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Home</a>
-      <a href="services.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Services</a>
-      <a href="about.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">About Us</a>
-      <a href="client-referral.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Client Referral</a>
-      <a href="employment.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Employment</a>
-      <a href="why-choose-us.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Why Choose Us</a>
-      <a href="contact.html" style="color: #fff; text-decoration: none; font-weight: 600; padding: 8px 6px;">Contact Us</a>
-    </nav>
-    <div class="menu-toggle" onclick="toggleMobile()" style="display: none; flex-direction: column; gap: 4px; cursor: pointer;">
-      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
-      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
-      <span style="width: 26px; height: 3px; background: #fff; border-radius: 3px; display: block;"></span>
-    </div>
-    <div id="mobileNav" style="display: none; position: absolute; top: 58px; right: 12px; background: #B2C8B2; padding: 12px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); z-index: 60;">
-      <a href="index.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Home</a>
-      <a href="services.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Services</a>
-      <a href="about.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">About Us</a>
-      <a href="client-referral.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Client Referral</a>
-      <a href="employment.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Employment</a>
-      <a href="why-choose-us.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Why Choose Us</a>
-      <a href="contact.html" style="display: block; padding: 10px 6px; color: #fff; font-weight: 700; text-decoration: none;">Contact Us</a>
-    </div>
-  </header>
   <script>
     function toggleMobile() {
       const nav = document.getElementById('mobileNav');
-      nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+      if (!nav) return;
+      const visible = nav.style.display === 'block';
+      nav.style.display = visible ? 'none' : 'block';
+      nav.setAttribute('aria-hidden', visible ? 'true' : 'false');
     }
-    if (window.innerWidth <= 720) {
-      document.getElementById('desktopNav').style.display = 'none';
-      document.querySelector('.menu-toggle').style.display = 'flex';
-    }
-    window.addEventListener('resize', function() {
-      if (window.innerWidth <= 720) {
-        document.getElementById('desktopNav').style.display = 'none';
-        document.querySelector('.menu-toggle').style.display = 'flex';
-      } else {
-        document.getElementById('desktopNav').style.display = 'flex';
-        document.querySelector('.menu-toggle').style.display = 'none';
-        document.getElementById('mobileNav').style.display = 'none';
-      }
-    });
   </script>
+
+  <header>
+    <div class="logo">TAL MUR Homecare</div>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="client-referral.html">Client Referral</a>
+      <a href="employment.html">Employment</a>
+      <a href="why-choose-us.html">Why Choose Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="menu-toggle" onclick="toggleMobile()" aria-label="Open menu" role="button" tabindex="0">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="client-referral.html">Client Referral</a>
+      <a href="employment.html">Employment</a>
+      <a href="why-choose-us.html">Why Choose Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </header>
 
   <div class="banner">
     <h2>Our Caring Services</h2>
